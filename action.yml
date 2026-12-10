@@ -21,14 +21,24 @@ runs:
       shell: bash
     - name: Send failure to Slack
       id: slack
+      env:
+        SLACK_CHANNEL_ID: ${{ inputs.SLACK_CHANNEL_ID }}
+        SLACK_MESSAGE: >-
+          <!here> <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|${{ inputs.GITHUB_JOB_NAME || github.job }}> run failed for "<${{ format('{0}/{1}/commit/{2}', github.server_url, github.repository, env.commit_sha) }}|${{ env.commit_title }}>" on <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|${{ github.repository }}> :fire:
+        SLACK_DETAILS: |
+          *Workflow*: ${{ github.workflow }}
+          *Failed job*: <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|${{ inputs.GITHUB_JOB_NAME || github.job }}>
+          *Commit:* <${{ format('{0}/{1}/commit/{2}', github.server_url, github.repository, env.commit_sha) }}|${{ env.commit_title }}>
+          *Branch:* ${{ github.ref }}
+          *Author:* ${{ github.triggering_actor }}
       uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d #v4.0.0
       with:
         method: chat.postMessage
         token: ${{ inputs.SLACK_BOT_TOKEN }}
         payload: |
           {
-            "channel": "${{ inputs.SLACK_CHANNEL_ID }}",
-            "text": "<!here> <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|${{ inputs.GITHUB_JOB_NAME || github.job }}> run failed for \"<${{ format('{0}/{1}/commit/{2}', github.server_url, github.repository, env.commit_sha) }}|${{ env.commit_title }}>\" on <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|${{ github.repository }}> :fire:",
+            "channel": ${{ toJSON(env.SLACK_CHANNEL_ID) }},
+            "text": ${{ toJSON(env.SLACK_MESSAGE) }},
             "attachments": [
               {
                 "color": "#ff0000",
@@ -37,7 +47,7 @@ runs:
                     "type": "section",
                     "text": {
                       "type": "mrkdwn",
-                      "text": "*Workflow*: ${{ github.workflow }}\n*Failed job*: <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|${{ inputs.GITHUB_JOB_NAME || github.job }}>\n*Commit:* <${{ format('{0}/{1}/commit/{2}', github.server_url, github.repository, env.commit_sha) }}|${{ env.commit_title }}>\n*Branch:* ${{ github.ref }}\n*Author:* ${{ github.triggering_actor }}"
+                      "text": ${{ toJSON(env.SLACK_DETAILS) }}
                     }
                   }
                 ]
