@@ -21,6 +21,6 @@ jobs:
 
       - name: Semantic Release
         # Pinned to a commit SHA via .github/workflows/actions.lock (gh actions-lock)
-        uses: digitalservicebund/semantic-release-action@v1.0.1 # nosemgrep: github-actions-mutable-action-tag
+        uses: digitalservicebund/semantic-release-action@v1.0.3 # nosemgrep: github-actions-mutable-action-tag
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
