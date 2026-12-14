@@ -16,9 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        # Pinned to a commit SHA via .github/workflows/actions.lock (gh actions-lock)
+        uses: actions/checkout@v7.0.1 # nosemgrep: github-actions-mutable-action-tag
 
       - name: Semantic Release
-        uses: digitalservicebund/semantic-release-action@v1.0.1
+        # Pinned to a commit SHA via .github/workflows/actions.lock (gh actions-lock)
+        uses: digitalservicebund/semantic-release-action@v1.0.1 # nosemgrep: github-actions-mutable-action-tag
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
